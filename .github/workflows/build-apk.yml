@@ -5,7 +5,6 @@ on:
   push:
     branches: [ main, master ]
 
-# Creating / updating a GitHub Release needs write access to repository contents.
 permissions:
   contents: write
 
@@ -32,44 +31,23 @@ jobs:
         env:
           TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
           TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
-        run: |
-          mkdir -p lib/config
-          cat > lib/config/secrets.dart <<EOF
-          class Secrets {
-            static const int apiId = ${TELEGRAM_API_ID:-0};
-            static const String apiHash = '${TELEGRAM_API_HASH}';
-static bool get isConfigured => apiId != 0 && apiHash.isNotEmpty;
-          }
-          EOF
+        run: mkdir -p lib/config && printf "class Secrets {\n  static const int apiId = %s;\n  static const String apiHash = '%s';\n  static bool get isConfigured => apiId != 0 && apiHash.isNotEmpty;\n}\n" "${TELEGRAM_API_ID:-0}" "${TELEGRAM_API_HASH}" > lib/config/secrets.dart
 
       - name: Prepare dependencies
-        run: |
-          flutter pub get
-          scripts/build-tdjson-android.sh arm64-v8a
+        run: flutter pub get && scripts/build-tdjson-android.sh arm64-v8a
 
       - name: Build release APK (arm64-v8a)
         run: flutter build apk --release --target-platform android-arm64
 
       - name: Stage APK for release
-        run: |
-          mkdir -p release-assets
-          cp build/app/outputs/flutter-apk/app-release.apk release-assets/mithka-arm64-release.apk
-
-      - name: Read app version
-        id: version
-        run: |
-          VER=$(grep -m1 '^version:' pubspec.yaml | sed 's/version: *//' | cut -d'+' -f1)
-          echo "app_version=${VER}" >> "$GITHUB_OUTPUT"
+        run: mkdir -p release-assets && cp build/app/outputs/flutter-apk/app-release.apk release-assets/mithka-arm64-release.apk
 
       - name: Publish to GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v${{ steps.version.outputs.app_version }}-${{ github.run_number }}
-          name: Mithka build ${{ steps.version.outputs.app_version }} (#${{ github.run_number }})
-          body: |
-            Android arm64 release build.
-            - Built from commit ${{ github.sha }}
-            - Workflow run #${{ github.run_number }}
+          tag_name: build-${{ github.run_number }}
+          name: Mithka build #${{ github.run_number }}
+          body: "Android arm64 release build. Commit ${{ github.sha }}, run #${{ github.run_number }}."
           files: release-assets/*
           fail_on_unmatched_files: true
           overwrite_files: true
