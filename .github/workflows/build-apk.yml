@@ -1,13 +1,17 @@
-name: Build Android Debug APK
+name: Build Android Release APK
 
 on:
   workflow_dispatch:
   push:
     branches: [ main, master ]
 
+# Creating / updating a GitHub Release needs write access to repository contents.
+permissions:
+  contents: write
+
 jobs:
   android:
-    name: Android build
+    name: Release build (arm64)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -34,7 +38,7 @@ jobs:
           class Secrets {
             static const int apiId = ${TELEGRAM_API_ID:-0};
             static const String apiHash = '${TELEGRAM_API_HASH}';
-            static bool get isConfigured => apiId != 0 && apiHash.isNotEmpty;
+static bool get isConfigured => apiId != 0 && apiHash.isNotEmpty;
           }
           EOF
 
@@ -43,12 +47,30 @@ jobs:
           flutter pub get
           scripts/build-tdjson-android.sh arm64-v8a
 
-      - name: Build debug APK
-        run: flutter build apk --debug --target-platform android-arm64
+      - name: Build release APK (arm64-v8a)
+        run: flutter build apk --release --target-platform android-arm64
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+      - name: Stage APK for release
+        run: |
+          mkdir -p release-assets
+          cp build/app/outputs/flutter-apk/app-release.apk release-assets/mithka-arm64-release.apk
+
+      - name: Read app version
+        id: version
+        run: |
+          VER=$(grep -m1 '^version:' pubspec.yaml | sed 's/version: *//' | cut -d'+' -f1)
+          echo "app_version=${VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v3
         with:
-          name: mithka-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
-          retention-days: 14
+          tag_name: v${{ steps.version.outputs.app_version }}-${{ github.run_number }}
+          name: Mithka build ${{ steps.version.outputs.app_version }} (#${{ github.run_number }})
+          body: |
+            Android arm64 release build.
+            - Built from commit ${{ github.sha }}
+            - Workflow run #${{ github.run_number }}
+          files: release-assets/*
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          make_latest: true
