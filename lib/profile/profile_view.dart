@@ -10,9 +10,11 @@
 
 import 'dart:async';
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:mithka/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
+
 import '../app/ipad_window_chrome.dart';
 import '../app/primary_chat_launcher.dart';
 import '../auth/account_store.dart';
@@ -189,9 +191,7 @@ class ProfileViewModel extends ChangeNotifier {
 }
 
 class ProfileView extends StatefulWidget {
-  const ProfileView({super.key, this.tabNavigation});
-
-  final Widget? tabNavigation;
+  const ProfileView({super.key});
 
   @override
   State<ProfileView> createState() => _ProfileViewState();
@@ -262,10 +262,6 @@ class _ProfileViewState extends State<ProfileView> {
             child: ListView(
               padding: const EdgeInsets.only(),
               children: [
-                if (widget.tabNavigation != null) ...[
-                  widget.tabNavigation!,
-                  const SizedBox(height: 12),
-                ],
                 _rowsCard(),
                 const SizedBox(height: 12),
                 _accountsCard(),
@@ -502,65 +498,7 @@ class _ProfileViewState extends State<ProfileView> {
 
   // MARK: - custom vertical rows
 
-  Widget _rowsCard() {
-    return Container(
-      decoration: BoxDecoration(color: context.colors.card),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        children: [
-          _row(
-            HeroAppIcons.phone,
-            const Color(0xFF34C759),
-            AppStrings.t(AppStringKeys.callsTitle),
-            () {
-              _root.push(MaterialPageRoute(builder: (_) => const CallsView()));
-            },
-          ),
-          _row(
-            HeroAppIcons.thumbtack,
-            const Color(0xFFFF9D2E),
-            AppStrings.t(AppStringKeys.savedMessages),
-            () => _openSaved(AppStrings.t(AppStringKeys.savedMessages)),
-          ),
-          _row(
-            HeroAppIcons.folder,
-            const Color(0xFF3C8CF0),
-            AppStrings.t(AppStringKeys.topicPostContentFile),
-            () {
-              _root.push(
-                MaterialPageRoute(
-                  builder: (_) => SharedMediaView(
-                    chatId: 0,
-                    title: AppStrings.t(AppStringKeys.topicPostContentFile),
-                    initialTab: 1,
-                    displayTitle: AppStringKeys.topicPostContentFile,
-                  ),
-                ),
-              );
-            },
-          ),
-          _row(
-            HeroAppIcons.video,
-            const Color(0xFF7B61FF),
-            AppStrings.t(AppStringKeys.sharedMediaVideos),
-            () {
-              _root.push(
-                MaterialPageRoute(
-                  builder: (_) => SharedMediaView(
-                    chatId: 0,
-                    title: AppStrings.t(AppStringKeys.sharedMediaVideos),
-                    initialTab: 4,
-                    displayTitle: AppStringKeys.sharedMediaVideos,
-                    lockedTab: true,
-                  ),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
+  Widget _rowsCard() => const SizedBox.shrink();
 
   Widget _row(AppIconData icon, Color color, String label, VoidCallback onTap) {
     final c = context.colors;
@@ -840,20 +778,13 @@ class _ProfileViewState extends State<ProfileView> {
                       : const SizedBox.shrink(),
                 ),
               GestureDetector(
-                key: const ValueKey('sidebar-theme-toggle-button'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () => theme.toggleDayNight(Theme.of(context).brightness),
-                // A long press is the way back to 跟随系统: one short tick,
-                // stored like any other mode change. No Tooltip here — its
-                // long-press trigger would swallow the gesture and paint a
-                // grey label over the sidebar.
-                onLongPress: theme.followSystem,
                 child: _barItem(
                   isDark ? HeroAppIcons.sun : HeroAppIcons.moon,
                   isDark
                       ? AppStrings.t(AppStringKeys.profileDayMode)
                       : AppStrings.t(AppStringKeys.profileNightMode),
-                  tooltipOnLongPress: false,
                 ),
               ),
               const Spacer(),
@@ -875,23 +806,16 @@ class _ProfileViewState extends State<ProfileView> {
     unawaited(ProxyStatusController.shared.refresh());
   }
 
-  Widget _barItem(
-    AppIconData icon,
-    String label, {
-    bool tooltipOnLongPress = true,
-  }) {
+  Widget _barItem(AppIconData icon, String tooltip) {
     final c = context.colors;
-    final glyph = SizedBox(
-      width: 48,
-      height: 48,
-      child: Center(child: AppIcon(icon, size: 24, color: c.textPrimary)),
+    return Tooltip(
+      message: tooltip,
+      child: SizedBox(
+        width: 48,
+        height: 48,
+        child: Center(child: AppIcon(icon, size: 24, color: c.textPrimary)),
+      ),
     );
-    if (!tooltipOnLongPress) {
-      // Keep the label for screen readers without giving the pointer a
-      // long-press handler that competes with the temporary switch.
-      return Semantics(label: label, button: true, child: glyph);
-    }
-    return Tooltip(message: label, child: glyph);
   }
 
   /// The sidebar's ghost-mode glyph: eyeSlash that lights up in the brand
