@@ -66,6 +66,7 @@ import '../update/update_checker.dart';
 import 'account_picker_sheet.dart';
 import 'adaptive_split_layout.dart';
 import 'android_share_intake.dart';
+import 'bot_launcher_view.dart';
 import 'app_navigator.dart';
 import 'bottom_bar_layout.dart';
 import 'chat_deep_link_controller.dart';
