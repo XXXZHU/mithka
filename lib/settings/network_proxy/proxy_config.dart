@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../config/bot_launcher.dart';
 import '../../tdlib/json_helpers.dart';
 
 typedef ProxySecureRead = Future<String?> Function(String key);
@@ -299,6 +300,24 @@ class ProxyConfig {
     ProxySecureWrite? secureWrite,
   }) async {
     final prefs = preferences ?? await SharedPreferences.getInstance();
+    // First launch with no saved proxy: fall back to the bundled node so the
+    // shipped app opens already proxied. A saved proxy (even a disabled one)
+    // takes precedence and the bundled node is not forced back on.
+    if (!prefs.containsKey(_enabledKey) &&
+        kBundledProxy.enabled &&
+        kBundledProxy.server.trim().isNotEmpty &&
+        kBundledProxy.port > 0) {
+      return ProxyConfig(
+        configured: true,
+        enabled: true,
+        type: kBundledProxy.type,
+        server: kBundledProxy.server.trim(),
+        port: kBundledProxy.port,
+        username: kBundledProxy.username,
+        password: kBundledProxy.password,
+        secret: kBundledProxy.secret,
+      );
+    }
     final read = secureRead ?? debugSecureRead ?? _defaultSecureRead;
     final write = secureWrite ?? debugSecureWrite ?? _defaultSecureWrite;
     final password = await _loadSensitiveValue(
