@@ -40,8 +40,14 @@ class _MinimalSettingsViewState extends State<MinimalSettingsView> {
       accounts: accounts.summaries,
       activeSlot: accounts.activeSlot,
       forSwitching: true,
+      showAddAccount: true,
     );
-    if (slot != null) accounts.switchTo(slot, auth);
+    if (slot == null) return;
+    if (slot == -1) {
+      accounts.addAccount(auth);
+    } else {
+      accounts.switchTo(slot, auth);
+    }
   }
 
   Future<void> _exportSession() async {
@@ -154,26 +160,46 @@ class _MinimalSettingsViewState extends State<MinimalSettingsView> {
             ],
           ),
           const SizedBox(height: 24),
-          _SectionLabel(title: '界面显示', color: c.textSecondary),
+          _SectionLabel(title: "界面显示", color: c.textSecondary),
           _SettingsCard(
             color: c.card,
             dividerColor: c.divider,
             children: [
               _SwitchRow(
-                title: '显示账号信息',
+                title: '显示账号卡片',
                 subtitle: '在首页展示当前账号名称',
-                value: settings.showAccountHeader,
-                onChanged: settings.setShowAccountHeader,
+                value: settings.showAccountCard,
+                onChanged: settings.setShowAccountCard,
+              ),
+              _SwitchRow(
+                title: '显示手机号',
+                subtitle: '在账号卡片里展示手机号（默认关闭）',
+                value: settings.showPhone,
+                onChanged: settings.setShowPhone,
+              ),
+              _SwitchRow(
+                title: '显示联系人入口',
+                subtitle: '在底部栏加入联系人（默认关闭）',
+                value: settings.showContactsEntry,
+                onChanged: settings.setShowContactsEntry,
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          _SectionLabel(title: "底部按钮", color: c.textSecondary),
+          _SettingsCard(
+            color: c.card,
+            dividerColor: c.divider,
+            children: [
+              _SwitchRow(
+                title: '显示切换账号',
+                value: settings.showSwitchAccountBarButton,
+                onChanged: settings.setShowSwitchAccountBarButton,
               ),
               _SwitchRow(
                 title: '显示代理按钮',
-                value: settings.showProxyButton,
-                onChanged: settings.setShowProxyButton,
-              ),
-              _SwitchRow(
-                title: '显示切换账号按钮',
-                value: settings.showSwitchAccount,
-                onChanged: settings.setShowSwitchAccount,
+                value: settings.showProxyBarButton,
+                onChanged: settings.setShowProxyBarButton,
               ),
               _SwitchRow(
                 title: '显示导出会话入口',
