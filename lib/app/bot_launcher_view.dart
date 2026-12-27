@@ -14,6 +14,7 @@ import 'package:provider/provider.dart';
 
 import '../auth/account_store.dart';
 import '../auth/auth_manager.dart';
+import '../components/app_icons.dart';
 import '../config/minimal_settings.dart';
 import '../settings/network_proxy/proxy_view.dart';
 import '../tdlib/json_helpers.dart';
@@ -145,19 +146,19 @@ class _BotLauncherViewState extends State<BotLauncherView> {
                   IconButton(
                     tooltip: '设置',
                     onPressed: _openSettings,
-                    icon: const Icon(Icons.settings),
+                    icon: const AppIcon(HeroAppIcons.gear, size: 22),
                   ),
                   if (settings.showSwitchAccount)
                     IconButton(
                       tooltip: '切换账号',
                       onPressed: _switchAccount,
-                      icon: const Icon(Icons.switch_account),
+                      icon: const AppIcon(HeroAppIcons.arrowsRightLeft, size: 22),
                     ),
                   if (settings.showProxyButton)
                     IconButton(
                       tooltip: '代理',
                       onPressed: _openProxy,
-                      icon: const Icon(Icons.public),
+                      icon: const AppIcon(HeroAppIcons.globe, size: 22),
                     ),
                 ],
               ),
@@ -179,7 +180,7 @@ class _BotLauncherViewState extends State<BotLauncherView> {
                 decoration: const InputDecoration(
                   labelText: '机器人用户名',
                   hintText: '例如 @BotFather',
-                  prefixIcon: Icon(Icons.smart_toy),
+                  prefixIcon: AppIcon(HeroAppIcons.bot, size: 22),
                   border: OutlineInputBorder(),
                 ),
               ),
@@ -192,7 +193,7 @@ class _BotLauncherViewState extends State<BotLauncherView> {
                         height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Icon(Icons.send),
+                    : const AppIcon(HeroAppIcons.paperPlane, size: 18),
                 label: const Text('打开对话'),
               ),
             ],
