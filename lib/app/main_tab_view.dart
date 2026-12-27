@@ -63,8 +63,8 @@ import '../update/update_checker.dart';
 import 'account_picker_sheet.dart';
 import 'adaptive_split_layout.dart';
 import 'android_share_intake.dart';
-import 'bot_launcher_view.dart';
 import 'app_navigator.dart';
+import 'bot_launcher_view.dart';
 import 'bottom_bar_layout.dart';
 import 'chat_deep_link_controller.dart';
 import 'chat_pane.dart';
@@ -899,7 +899,10 @@ abstract class _MainRootViewState<T extends StatefulWidget> extends State<T>
           return _tabletSplitTabs(tabs, selection, activeTabIndex);
         }
         final showTabBar = _tabBar.depth(activeTabIndex) == 0;
-        final bottomBar = showTabBar
+        // Minimal build: a single-tab launcher draws its own bottom glass
+        // action bar, so the shell's shared tab bar stays hidden to avoid a
+        // double bar. Multi-tab builds keep the original _MainBottomBar.
+        final bottomBar = showTabBar && tabs.length > 1
             ? AnimatedBuilder(
                 animation: _unread,
                 builder: (context, _) => _MainBottomBar(
