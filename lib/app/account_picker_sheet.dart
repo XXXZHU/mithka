@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../auth/account_store.dart';
+import '../components/app_icons.dart';
 import '../components/app_interactive_surface.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_motion.dart';
@@ -26,6 +27,7 @@ Future<int?> showAccountPickerDialog(
   int? activeSlot,
   Set<int> slotsWithChat = const {},
   bool forSwitching = false,
+  bool showAddAccount = false,
 }) async {
   final c = context.colors;
   return showGeneralDialog<int>(
@@ -103,6 +105,50 @@ Future<int?> showAccountPickerDialog(
                               onTap: () =>
                                   Navigator.of(dialogContext).pop(account.slot),
                             ),
+                          if (showAddAccount) ...[
+                            const SizedBox(height: 6),
+                            AppInteractiveSurface(
+                              semanticLabel: '添加账号',
+                              borderRadius: BorderRadius.circular(AppRadius.md),
+                              onTap: () =>
+                                  Navigator.of(dialogContext).pop(-1),
+                              child: Container(
+                                height: 50,
+                                padding:
+                                    const EdgeInsetsDirectional.symmetric(
+                                  horizontal: 10,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: c.searchFill,
+                                  borderRadius:
+                                      BorderRadius.circular(AppRadius.md),
+                                ),
+                                child: Row(
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 17,
+                                      backgroundColor: AppTheme.brand
+                                          .withValues(alpha: 0.12),
+                                      child: const AppIcon(
+                                        HeroAppIcons.userPlus,
+                                        size: 18,
+                                        color: AppTheme.brand,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 9),
+                                    Text(
+                                      '添加账号',
+                                      style: TextStyle(
+                                        color: c.textPrimary,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),
