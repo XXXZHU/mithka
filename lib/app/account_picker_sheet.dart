@@ -129,7 +129,7 @@ Future<int?> showAccountPickerDialog(
                                       radius: 17,
                                       backgroundColor: AppTheme.brand
                                           .withValues(alpha: 0.12),
-                                      child: const AppIcon(
+                                      child: AppIcon(
                                         HeroAppIcons.userPlus,
                                         size: 18,
                                         color: AppTheme.brand,
