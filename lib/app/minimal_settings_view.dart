@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 import '../auth/account_backup_service.dart';
 import '../auth/account_store.dart';
 import '../auth/auth_manager.dart';
+import '../components/app_icons.dart';
 import '../config/minimal_settings.dart';
 import '../security/sensitive_clipboard.dart';
 import '../settings/network_proxy/proxy_view.dart';
@@ -130,21 +131,21 @@ class _MinimalSettingsViewState extends State<MinimalSettingsView> {
             dividerColor: c.divider,
             children: [
               _ActionRow(
-                icon: Icons.switch_account,
+                icon: HeroAppIcons.arrowsRightLeft,
                 title: '切换账号',
                 iconColor: c.textSecondary,
                 onTap: _switchAccount,
               ),
               if (settings.showExportEntry)
                 _ActionRow(
-                  icon: Icons.vpn_key,
+                  icon: HeroAppIcons.key,
                   title: '导出会话串',
                   subtitle: '复制当前账号的登录会话串',
                   iconColor: c.textSecondary,
                   onTap: _working ? null : _exportSession,
                 ),
               _ActionRow(
-                icon: Icons.keyboard_arrow_down,
+                icon: HeroAppIcons.download,
                 title: '导入会话串',
                 subtitle: '粘贴已有会话串登录',
                 iconColor: c.textSecondary,
@@ -188,7 +189,7 @@ class _MinimalSettingsViewState extends State<MinimalSettingsView> {
             dividerColor: c.divider,
             children: [
               _ActionRow(
-                icon: Icons.public,
+                icon: HeroAppIcons.globe,
                 title: '代理设置',
                 iconColor: c.textSecondary,
                 onTap: _openProxy,
@@ -268,7 +269,7 @@ class _ActionRow extends StatelessWidget {
     this.onTap,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String? subtitle;
   final Color? iconColor;
@@ -278,10 +279,10 @@ class _ActionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       enabled: onTap != null,
-      leading: Icon(icon, color: iconColor),
+      leading: AppIcon(icon, size: 22, color: iconColor),
       title: Text(title),
       subtitle: subtitle == null ? null : Text(subtitle!),
-      trailing: Icon(Icons.chevron_right, color: iconColor),
+      trailing: AppIcon(HeroAppIcons.chevronRight, size: 20, color: iconColor),
       onTap: onTap,
     );
   }
