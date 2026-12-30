@@ -2121,7 +2121,7 @@ class _MessageEmptyPane extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    'Mithka',
+                    'Singlegram',
                     style: TextStyle(
                       fontSize: 64,
                       fontWeight: FontWeight.w600,

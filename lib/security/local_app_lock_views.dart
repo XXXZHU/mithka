@@ -1649,7 +1649,7 @@ class _LockFooter extends StatelessWidget {
       children: [
         const BrandMark(size: 15),
         const SizedBox(width: 7),
-        Text('Mithka', style: AppTextStyle.caption(palette.footer)),
+        Text('Singlegram', style: AppTextStyle.caption(palette.footer)),
       ],
     );
   }

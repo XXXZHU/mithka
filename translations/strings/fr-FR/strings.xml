@@ -9,7 +9,7 @@
     <string name="aboutTelegramChannel">Chaîne Telegram</string>
     <string name="aboutCommunityChat">Discussion communautaire</string>
     <string name="aboutTitle">À propos</string>
-    <string name="aboutUpToDate">Mithka est à jour</string>
+    <string name="aboutUpToDate">Singlegram est à jour</string>
     <string name="aboutUpdateAvailable">La version {value1} est disponible</string>
     <string name="aboutUpdateCheckFailed">Impossible de rechercher des mises à jour</string>
     <string name="aboutVersion">Version {value1}</string>
@@ -30,7 +30,7 @@
     <string name="accountBackupEnabled">Sauvegarder les comptes</string>
     <string name="accountBackupFreshSessionCreate">Créer une nouvelle session</string>
     <string name="accountBackupFreshSessionInteractive">Continuez l’étape de connexion pour terminer la création de la nouvelle session.</string>
-    <string name="accountBackupFreshSessionMessage">La session restaurée est prête. Pour éviter d’utiliser la même session Telegram sur plusieurs appareils, Mithka peut créer une nouvelle session à partir de celle-ci avec la connexion par QR code. Telegram peut demander votre mot de passe de validation en deux étapes.</string>
+    <string name="accountBackupFreshSessionMessage">La session restaurée est prête. Pour éviter d’utiliser la même session Telegram sur plusieurs appareils, Singlegram peut créer une nouvelle session à partir de celle-ci avec la connexion par QR code. Telegram peut demander votre mot de passe de validation en deux étapes.</string>
     <string name="accountBackupFreshSessionReady">Nouvelle session créée dans l’emplacement {value1}</string>
     <string name="accountBackupFreshSessionTitle">Créer une nouvelle session ?</string>
     <string name="accountBackupFreshSessionUseRestored">Utiliser la session restaurée</string>
@@ -51,7 +51,7 @@
     <string name="accountBackupLoginICloud">Sauvegarder ce compte dans le trousseau iCloud</string>
     <string name="accountBackupNotice">Seul le fichier de session TDLib est stocké dans le Keychain de l’appareil. Les bases de données de messages, médias, journaux et caches ne sont pas sauvegardés. Pour transférer cet élément Keychain vers un nouvel appareil, restaurez une sauvegarde chiffrée de l’appareil.</string>
     <string name="accountBackupNoticeAndroid">Seule la session d’autorisation TDLib est stockée dans Android Backup. Les messages, médias, journaux et caches ne sont pas sauvegardés.</string>
-    <string name="accountBackupNoticeDeviceOnly">Seule la session Telegram est enregistrée sur cet appareil. Elle ne se synchronise pas. Le retrait du compte ou la désinstallation de Mithka supprime la sauvegarde.</string>
+    <string name="accountBackupNoticeDeviceOnly">Seule la session Telegram est enregistrée sur cet appareil. Elle ne se synchronise pas. Le retrait du compte ou la désinstallation de Singlegram supprime la sauvegarde.</string>
     <string name="accountBackupNoticeICloud">Seule la session d’autorisation TDLib est stockée dans le trousseau iCloud. Les messages, médias, journaux et caches ne sont pas sauvegardés.</string>
     <string name="accountBackupNoticeWithLocal">Les sauvegardes cloud peuvent suivre une sauvegarde chiffrée de l’appareil. Une sauvegarde enregistrée sur cet appareil reste séparée et n’est jamais synchronisée. Seule la session d’autorisation TDLib est stockée, sans messages, médias, journaux ni caches.</string>
     <string name="accountBackupRestore">Restaurer</string>
@@ -393,18 +393,18 @@
     <string name="appLocaleUkrainian">Українська</string>
     <string name="appLocaleVietnamese">Tiếng Việt</string>
     <string name="appLockAutoLock">Verrouillage automatique</string>
-    <string name="appLockAutoLockDescription">Demande votre code si Mithka est restée inactive pendant un certain temps.</string>
+    <string name="appLockAutoLockDescription">Demande votre code si Singlegram est restée inactive pendant un certain temps.</string>
     <string name="appLockAutoLockDisabled">Désactivé</string>
     <string name="appLockAutoLockFiveHours">Après 5 heures</string>
     <string name="appLockAutoLockFiveMinutes">Après 5 minutes</string>
     <string name="appLockAutoLockImmediately">Immédiatement</string>
     <string name="appLockAutoLockOneHour">Après 1 heure</string>
     <string name="appLockAutoLockOneMinute">Après 1 minute</string>
-    <string name="appLockBiometricDescription">Lorsque le verrou s’affiche, utilisez {value1} pour déverrouiller Mithka.</string>
+    <string name="appLockBiometricDescription">Lorsque le verrou s’affiche, utilisez {value1} pour déverrouiller Singlegram.</string>
     <string name="appLockBiometricEnableReason">Confirmez {value1} pour activer le déverrouillage biométrique.</string>
     <string name="appLockBiometricFailed">L’authentification biométrique a échoué. Réessayez.</string>
     <string name="appLockBiometricLockedOut">La biométrie est temporairement verrouillée. Utilisez votre PIN ou geste.</string>
-    <string name="appLockBiometricReason">Authentifiez-vous pour déverrouiller Mithka.</string>
+    <string name="appLockBiometricReason">Authentifiez-vous pour déverrouiller Singlegram.</string>
     <string name="appLockBiometricUnavailable">L’authentification biométrique n’est pas disponible sur cet appareil.</string>
     <string name="appLockBiometricUnlock">Déverrouillage biométrique</string>
     <string name="appLockBiometrics">la biométrie</string>
@@ -415,7 +415,7 @@
     <string name="appLockConfirmPin">Saisissez à nouveau le PIN pour confirmer</string>
     <string name="appLockCreateGesture">Dessinez un geste avec au moins 4 points</string>
     <string name="appLockCreatePin">Créer un PIN à 4 chiffres</string>
-    <string name="appLockDescription">Exige un PIN ou un geste au démarrage de Mithka ou après la durée d’absence sélectionnée.</string>
+    <string name="appLockDescription">Exige un PIN ou un geste au démarrage de Singlegram ou après la durée d’absence sélectionnée.</string>
     <string name="appLockDisable">Désactiver le code</string>
     <string name="appLockDrawGesture">Dessinez votre geste de déverrouillage</string>
     <string name="appLockEnabled">Activer le verrouillage de l’app</string>
@@ -431,7 +431,7 @@
     <string name="appLockGestureGrid">Grille de déverrouillage gestuel 3 par 3</string>
     <string name="appLockGestureMismatch">Les gestes ne correspondent pas. Réessayez.</string>
     <string name="appLockGestureTooShort">Reliez au moins 4 points.</string>
-    <string name="appLockLockNow">Verrouiller Mithka</string>
+    <string name="appLockLockNow">Verrouiller Singlegram</string>
     <string name="appLockPin">PIN</string>
     <string name="appLockPinDescription">Un code numérique à 4 chiffres</string>
     <string name="appLockPinMismatch">Les PIN ne correspondent pas. Réessayez.</string>
@@ -440,7 +440,7 @@
     <string name="appLockTitle">Verrouillage de l’app</string>
     <string name="appLockTryBiometric">Utiliser {value1}</string>
     <string name="appLockUnlockMethod">Méthode de déverrouillage</string>
-    <string name="appLockUnlockTitle">Déverrouiller Mithka</string>
+    <string name="appLockUnlockTitle">Déverrouiller Singlegram</string>
     <string name="appLockUnlocked">Déverrouillé</string>
     <string name="appLockUseBiometric">Déverrouiller avec {value1}</string>
     <string name="appLockVerifyTitle">Vérifier le verrouillage</string>
@@ -532,7 +532,7 @@
     <string name="appearancePreviewChatTextSample">Voici à quoi ressemblera le texte du chat.</string>
     <string name="appearancePreviewGroupTitle">Cercle design</string>
     <string name="appearancePreviewMessageSample">Jennie : À tout de suite dans la discussion</string>
-    <string name="appearancePreviewUsersSample">Utilisateurs Mithka</string>
+    <string name="appearancePreviewUsersSample">Utilisateurs Singlegram</string>
     <string name="appearanceRefreshCacheList">Actualiser la liste du cache</string>
     <string name="appearanceReloadFonts">Actualiser les polices locales</string>
     <string name="appearanceRoundGroupAvatars">Afficher les avatars de groupe en cercle</string>
@@ -1701,7 +1701,7 @@
     <string name="feedbackReportSent">Rapport envoyé · ID {value1}</string>
     <string name="feedbackReportTitle">Signaler un problème</string>
         <string name="fileDetailApkInstallGranted">Installation autorisée. Ouvrez à nouveau le fichier pour installer.</string>
-    <string name="fileDetailApkInstallMessage">Android exige votre accord avant que Mithka puisse installer des fichiers APK. Autorisez-le dans les paramètres système, puis l’installeur s’ouvrira.</string>
+    <string name="fileDetailApkInstallMessage">Android exige votre accord avant que Singlegram puisse installer des fichiers APK. Autorisez-le dans les paramètres système, puis l’installeur s’ouvrira.</string>
     <string name="fileDetailApkInstallOpenSettings">Ouvrir les réglages</string>
     <string name="fileDetailApkInstallTitle">Autoriser les installations ?</string>
     <string name="fileDetailDownloadProgress">Téléchargement du fichier… ({value1}/{value2})</string>
@@ -2185,8 +2185,8 @@
     <string name="linkBrowserDefaultBrowser">Navigateur par défaut</string>
     <string name="linkBrowserDefaultBrowserDescription">Ouvrez les liens avec le navigateur par défaut de votre appareil.</string>
     <string name="linkBrowserForward">Avancer</string>
-    <string name="linkBrowserMithkaBrowser">Navigateur Mithka</string>
-    <string name="linkBrowserMithkaBrowserDescription">Ouvrez les liens sans quitter Mithka.</string>
+    <string name="linkBrowserMithkaBrowser">Navigateur Singlegram</string>
+    <string name="linkBrowserMithkaBrowserDescription">Ouvrez les liens sans quitter Singlegram.</string>
     <string name="linkBrowserOpenInDefaultBrowser">Ouvrir dans le navigateur par défaut</string>
     <string name="linkBrowserOpenLinkWith">Ouvrir le lien avec</string>
     <string name="linkBrowserOpenLinksIn">Ouvrir les liens dans</string>
@@ -2242,7 +2242,7 @@
     <string name="linkHandlerOperationPremiumGiftPurchase">Achat d'un cadeau Premium</string>
     <string name="linkHandlerOperationRestorePurchases">Restauration des achats App Store</string>
     <string name="linkHandlerOperationStarsPurchase">Achat de Telegram Stars</string>
-    <string name="linkHandlerPassportSubtitle">Vérifiez les données d'identité demandées. Mithka ne partagera aucun élément Passport sans un flux d'autorisation complet.</string>
+    <string name="linkHandlerPassportSubtitle">Vérifiez les données d'identité demandées. Singlegram ne partagera aucun élément Passport sans un flux d'autorisation complet.</string>
     <string name="linkHandlerPremiumFeaturesSubtitle">Fonctionnalités disponibles pour ce compte</string>
     <string name="linkHandlerPremiumGift">Cadeau premium</string>
     <string name="linkHandlerPremiumGiftPickerSubtitleValue1">Choisissez un abonnement pour {value1}. L'achat est effectué par l'App Store et attribué à ce compte Telegram.</string>
@@ -2276,9 +2276,9 @@
     <string name="keptForwardProtectedHint">Envoie une copie au lieu d’un transfert. Les médias doivent déjà être téléchargés ; la copie ne cite aucun auteur.</string>
     <string name="keptPremiumSection">Premium local</string>
     <string name="linkLogInToOpen">Connectez-vous pour ouvrir ce lien.</string>
-    <string name="linkNotTelegramLink">Mithka ne peut ouvrir que des liens Telegram.</string>
-    <string name="linkOpenTmeInMithka">Ouvrir les liens t.me dans Mithka</string>
-    <string name="linkOpenTmeInMithkaHint">Dans les réglages Android, ajoutez t.me aux liens ouverts par Mithka. Si Telegram est installé, désactivez d’abord l’ouverture de ses liens.</string>
+    <string name="linkNotTelegramLink">Singlegram ne peut ouvrir que des liens Telegram.</string>
+    <string name="linkOpenTmeInMithka">Ouvrir les liens t.me dans Singlegram</string>
+    <string name="linkOpenTmeInMithkaHint">Dans les réglages Android, ajoutez t.me aux liens ouverts par Singlegram. Si Telegram est installé, désactivez d’abord l’ouverture de ses liens.</string>
     <string name="listSeparator" xml:space="preserve">, </string>
     <string name="localPremiumNote">Déverrouille les surfaces premium côté client pour votre propre compte sur cet appareil. Les limites serveur s'appliquent toujours et rien n'est envoyé à Telegram.</string>
     <string name="localPremiumTitle">Premium local</string>
@@ -2289,7 +2289,7 @@
     <string name="botApiPrivacyWarning">Le mode Confidentialité des groupes est activé. Sauf si le bot est administrateur, il peut ne pas recevoir les messages ordinaires du groupe.</string>
     <string name="botApiBotToBotWarning">Le mode de communication entre bots ne peut pas être vérifié. S’il est désactivé dans @BotFather, les messages des autres bots seront absents.</string>
     <string name="botApiWarningDismiss">Masquer l’avertissement</string>
-    <string name="loginBotAccountDescription">Les bots ne peuvent pas récupérer les anciens messages. Mithka enregistre sur cet appareil les nouveaux messages reçus après la connexion.</string>
+    <string name="loginBotAccountDescription">Les bots ne peuvent pas récupérer les anciens messages. Singlegram enregistre sur cet appareil les nouveaux messages reçus après la connexion.</string>
     <string name="loginBotAccountTitle">Se connecter en tant que bot</string>
     <string name="loginBotApiEndpoint">Endpoint de l’API Bot</string>
     <string name="loginBotApiEndpointHint">Racine du serveur uniquement. Par défaut : https://api.telegram.org</string>
@@ -2339,7 +2339,7 @@
     <string name="loginTelegramPremiumIsRequired">Telegram Premium est requis</string>
     <string name="loginTelegramRequiresAnEmailAddressToFinishSigning">Telegram nécessite une adresse e-mail pour terminer la connexion.</string>
     <string name="loginTermsAccept">Accepter et continuer</string>
-    <string name="loginTermsBody">En utilisant cette app, vous devez respecter les Conditions d’utilisation de Telegram. Mithka se connecte aux comptes Telegram existants et suit les règles du réseau Telegram.</string>
+    <string name="loginTermsBody">En utilisant cette app, vous devez respecter les Conditions d’utilisation de Telegram. Singlegram se connecte aux comptes Telegram existants et suit les règles du réseau Telegram.</string>
     <string name="loginTermsButton">Conditions d’utilisation</string>
     <string name="loginTermsOpenTelegram">Ouvrir les conditions de Telegram</string>
     <string name="loginTermsTitle">Conditions d’utilisation de Telegram</string>
@@ -2555,8 +2555,8 @@
     <string name="mithkaProRestore">Restaurer les achats</string>
     <string name="mithkaProRestoreFailed">Impossible de restaurer les achats. Réessayez.</string>
     <string name="mithkaProStoreUnavailable">Boutique indisponible</string>
-    <string name="mithkaProSupportDevelopment">Soutenir Mithka</string>
-    <string name="mithkaProSupportDevelopmentDescription">Soutenez Mithka et débloquez 12 icônes de pingouin supplémentaires.</string>
+    <string name="mithkaProSupportDevelopment">Soutenir Singlegram</string>
+    <string name="mithkaProSupportDevelopmentDescription">Soutenez Singlegram et débloquez 12 icônes de pingouin supplémentaires.</string>
     <string name="mithkaProSupportOnly">Choisissez votre pingouin préféré.</string>
     <string name="mithkaProTerms">Conditions d’utilisation</string>
     <string name="mithkaProTitle">Nous soutenir</string>
@@ -2678,7 +2678,7 @@
     <string name="notificationAllAccountsDescription">Recevoir les notifications de tous vos comptes connectés.</string>
     <string name="notificationAllAccountsDescriptionOff">Activez cette option pour recevoir les notifications de tous vos comptes.</string>
     <string name="notificationAllStories">Toutes les stories</string>
-    <string name="notificationChannelMessagesDescription">Messages Mithka entrants</string>
+    <string name="notificationChannelMessagesDescription">Messages Singlegram entrants</string>
     <string name="notificationChannelMessagesName">Messages</string>
     <string name="notificationChannels">Chaînes</string>
     <string name="notificationCurrentAccount">Compte actuel</string>
@@ -2746,7 +2746,7 @@
     <string name="passkeysErrorAlreadySignedIn">Ce compte Telegram est déjà connecté sur cet appareil.</string>
     <string name="passkeysErrorGeneric">L’opération de clé d’accès n’a pas pu être effectuée.</string>
     <string name="passkeysErrorNoCredential">Aucune clé d’accès Telegram correspondante n’a été trouvée.</string>
-    <string name="passkeysErrorNotAllowed">Android n’a pas autorisé Mithka à utiliser les clés d’accès Telegram sur cet appareil.</string>
+    <string name="passkeysErrorNotAllowed">Android n’a pas autorisé Singlegram à utiliser les clés d’accès Telegram sur cet appareil.</string>
     <string name="passkeysErrorUnavailable">Les clés d’accès ne sont pas disponibles sur cet appareil.</string>
     <string name="passkeysLastUsedOn">Dernière utilisation le {value1}</string>
     <string name="passkeysRemoved">Clé d’accès supprimée</string>
@@ -3247,14 +3247,14 @@
     <string name="sensitiveContentUnblockFailed">Impossible d’activer le contenu 18+ : {value1}</string>
     <string name="sensitiveContentUnblockMessage">Cela active le réglage Telegram de contenu 18+ pour tout le compte. Vous pourrez le désactiver plus tard dans Confidentialité et sécurité.</string>
     <string name="sensitiveContentUnblockTitle">Afficher le contenu 18+ ?</string>
-    <string name="settingsAboutMithka">À propos de Mithka</string>
+    <string name="settingsAboutMithka">À propos de Singlegram</string>
     <string name="settingsChatBehavior">Comportement des discussions</string>
     <string name="settingsChooseSection">Choisissez une rubrique à gauche</string>
     <string name="settingsContentFilters">Filtres de contenu</string>
     <string name="settingsDataAndStorage">Données et stockage</string>
     <string name="settingsLogOut">Se déconnecter</string>
     <string name="settingsNoResults">Aucun réglage correspondant</string>
-    <string name="settingsScopeMithka">Mithka</string>
+    <string name="settingsScopeMithka">Singlegram</string>
     <string name="settingsScopeTelegram">Compte Telegram</string>
     <string name="settingsSearchHint">Rechercher dans les paramètres</string>
     <string name="sharedContactAdd">Ajouter aux contacts</string>
@@ -3432,7 +3432,7 @@
     <string name="storageDashboardDatabase">Base de données</string>
     <string name="storageDashboardLanguagePacks">Langues</string>
     <string name="storageDashboardLogs">Journaux</string>
-    <string name="storageDashboardManagedDescription">Cache Telegram et bases de données locales gérés par Mithka.</string>
+    <string name="storageDashboardManagedDescription">Cache Telegram et bases de données locales gérés par Singlegram.</string>
     <string name="storageDashboardManagedStorage">Stockage géré</string>
     <string name="storageDashboardOtherData">Autres données gérées</string>
     <string name="storageDashboardOtherDescription">La base de données Telegram, les langues et les journaux sont conservés pour un fonctionnement fiable.</string>
@@ -3691,9 +3691,9 @@
     <string name="supporterPlansRetry">Réessayer</string>
     <string name="supporterPlansUnavailable">Les formules sont indisponibles pour le moment. Réessayez plus tard.</string>
     <string name="supporterPurchasePending">Votre achat est en attente. Le soutien sera activé dès sa confirmation.</string>
-    <string name="supporterReviewAppGallery">Évaluer Mithka sur AppGallery</string>
+    <string name="supporterReviewAppGallery">Évaluer Singlegram sur AppGallery</string>
     <string name="supporterAppGalleryUnavailable">Impossible d’ouvrir AppGallery</string>
-    <string name="supporterPurchaseSuccess">Merci de soutenir Mithka.</string>
+    <string name="supporterPurchaseSuccess">Merci de soutenir Singlegram.</string>
     <string name="supporterPurchasing">Finalisation de l’achat…</string>
     <string name="supporterRestoreSuccess">Soutien restauré.</string>
     <string name="supporterRestoring">Restauration des achats…</string>
@@ -4014,10 +4014,10 @@
     <string name="translationSystem">Traduction système</string>
     <string name="translationTelegram">Traduction Telegram</string>
     <string name="updateAction">Mettre à jour</string>
-    <string name="updateDownloadingTitle">Mise à jour de Mithka</string>
+    <string name="updateDownloadingTitle">Mise à jour de Singlegram</string>
     <string name="updateInstallAction">Installer et redémarrer</string>
     <string name="updateLater">Plus tard</string>
-    <string name="updateManagedInstall">Cette copie de Mithka est gérée par votre système. Mettez-la à jour comme vous l’avez installée.</string>
+    <string name="updateManagedInstall">Cette copie de Singlegram est gérée par votre système. Mettez-la à jour comme vous l’avez installée.</string>
     <string name="updateNewVersionFound">Nouvelle version disponible</string>
     <string name="updateOpenReleasePage">Ouvrir les versions</string>
     <string name="updateProgressOfTotal">{value1} sur {value2}</string>
@@ -4200,9 +4200,9 @@
     <string name="storageDownloadSaveFolder">Dossier des fichiers enregistrés</string>
     <string name="storageDownloadShared">Stockage partagé</string>
     <string name="storageDownloadPrivate">Stockage privé de l’application</string>
-    <string name="storageDownloadRestart">Les changements prendront effet au prochain démarrage de Mithka. Les téléchargements existants seront déplacés automatiquement.</string>
-    <string name="storageDownloadSaveHint">Utilisez Enregistrer sous dans Téléchargements pour copier un fichier ici. Les copies restent après la désinstallation de Mithka.</string>
-    <string name="storageDownloadMigrationFailed">Impossible de déplacer les téléchargements. L’emplacement d’origine reste utilisé ; Mithka réessaiera au prochain démarrage.</string>
+    <string name="storageDownloadRestart">Les changements prendront effet au prochain démarrage de Singlegram. Les téléchargements existants seront déplacés automatiquement.</string>
+    <string name="storageDownloadSaveHint">Utilisez Enregistrer sous dans Téléchargements pour copier un fichier ici. Les copies restent après la désinstallation de Singlegram.</string>
+    <string name="storageDownloadMigrationFailed">Impossible de déplacer les téléchargements. L’emplacement d’origine reste utilisé ; Singlegram réessaiera au prochain démarrage.</string>
     <string name="storageDownloadLocationFailed">Impossible d’accéder à l’emplacement des téléchargements</string>
     <string name="storageDownloadFolderNotSelected">Choisir un dossier</string>
     <string name="storageDownloadCurrent">Emplacement actuel : {value1}</string>
@@ -4316,7 +4316,7 @@
     <string name="pushServiceFcm">Google FCM</string>
     <string name="pushServiceUnified">UnifiedPush</string>
     <string name="pushServiceMicroG">microG</string>
-    <string name="pushServiceInAppDescription">Mithka maintient sa propre connexion à Telegram et exécute un service en arrière-plan : les notifications arrivent sans services Google ni distributeur push.</string>
+    <string name="pushServiceInAppDescription">Singlegram maintient sa propre connexion à Telegram et exécute un service en arrière-plan : les notifications arrivent sans services Google ni distributeur push.</string>
     <string name="pushServiceFcmDescription">Recevoir les notifications via les services Google Play (Firebase Cloud Messaging).</string>
     <string name="pushServiceUnifiedDescription">Recevoir les notifications via un distributeur UnifiedPush installé, comme ntfy, sans services Google.</string>
     <string name="pushServiceMicroGDescription">Recevoir les notifications via l'implémentation FCM de microG sur les appareils sans services Google.</string>

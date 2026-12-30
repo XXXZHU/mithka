@@ -950,7 +950,7 @@ class _MithkaAppState extends State<MithkaApp> with WidgetsBindingObserver {
           );
           return MaterialApp(
             navigatorKey: appNavigatorKey,
-            title: 'Mithka',
+            title: 'Singlegram',
             debugShowCheckedModeBanner: false,
             // Null follows the system language, which is what
             // AppLocaleController stores for "follow system".

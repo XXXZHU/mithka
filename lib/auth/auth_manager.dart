@@ -322,7 +322,7 @@ class AuthManager extends ChangeNotifier {
     }
     _showStartupFailure(
       StateError(
-        'Mithka is taking longer than expected to connect. '
+        'Singlegram is taking longer than expected to connect. '
         'Check your internet connection and try again.',
       ),
     );
@@ -333,7 +333,7 @@ class AuthManager extends ChangeNotifier {
     _cancelStartupWatchdog();
     _errorMessage = error is StateError
         ? error.message.toString()
-        : 'Mithka could not finish connecting. Check your internet connection '
+        : 'Singlegram could not finish connecting. Check your internet connection '
               'and try again.';
     _set(const AuthWaitPhoneNumber());
   }

@@ -239,11 +239,11 @@ abstract final class BotApiAccountRegistry {
       await _secureStorage.write(key: '$_tokenPrefix$slot', value: token);
     } on MissingPluginException {
       throw const BotApiCredentialStoreException(
-        'Mithka could not save the bot token securely on this device.',
+        'Singlegram could not save the bot token securely on this device.',
       );
     } on PlatformException {
       throw const BotApiCredentialStoreException(
-        'Mithka could not save the bot token securely on this device.',
+        'Singlegram could not save the bot token securely on this device.',
       );
     }
   }

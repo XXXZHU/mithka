@@ -271,7 +271,7 @@ extension ChatViewModelActions on ChatViewModel {
       'message_ids': [message.id],
       'sender_id': sender,
       'option_id': '',
-      'text': 'Objectionable or abusive content reported from Mithka.',
+      'text': 'Objectionable or abusive content reported from Singlegram.',
     };
     final result = await _client.query(base);
     if (result.type != 'reportChatResultOptionRequired') return;

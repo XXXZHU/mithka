@@ -132,7 +132,7 @@ class _AboutViewState extends State<AboutView> {
                 const BrandMark(size: 84),
                 const SizedBox(height: AppSpacing.md),
                 Text(
-                  'Mithka',
+                  'Singlegram',
                   style: TextStyle(
                     fontSize: AppTextSize.display,
                     fontWeight: FontWeight.w600,

@@ -301,7 +301,7 @@ class DesktopUtilityWindowArguments {
   }
 
   static String normalizeTitle(String? source) =>
-      normalizeDesktopWindowTitle(source, fallback: 'Mithka');
+      normalizeDesktopWindowTitle(source, fallback: 'Singlegram');
 
   static String normalizeLocaleTag(String? source) =>
       normalizeDesktopWindowLocaleTag(source);
